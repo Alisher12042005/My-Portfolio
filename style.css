@@ -235,24 +235,23 @@ nav a:hover {
 }
 
 .cards {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 30px;
+  display: flex;
+  gap: 20px;
 }
 
 .card {
-  padding: 30px;
-  background: rgba(255,255,255,0.04);
-  border: 1px solid #d4af37;
-  border-radius: 14px;
-  transition: 0.4s;
+  padding: 20px;
+  border-radius: 12px;
+  background: #111;
+  color: #fff;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .card:hover {
-  transform: translateY(-10px);
-  box-shadow: 0 0 30px #d4af37;
+  transform: translateY(-6px) scale(1.02);
+  box-shadow: 0 0 25px rgba(255, 140, 0, 0.7);
 }
-
 form {
   max-width: 500px;
   margin: auto;
