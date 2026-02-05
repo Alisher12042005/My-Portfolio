@@ -1,0 +1,411 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Cinzel', serif;
+}
+
+body {
+  background: radial-gradient(circle at top, #2c2a23, #0f0e0b);
+  color: #e6d8a8;
+}
+
+/* 🌬️ Aesthetic Wind Background */
+.wind-layer {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.wind-layer span {
+  position: absolute;
+  width: 300px;
+  height: 2px;
+  background: linear-gradient(
+    to right,
+    transparent,
+    rgba(212, 175, 55, 0.5),
+    transparent
+  );
+  opacity: 0.4;
+  animation: windMove linear infinite;
+}
+
+/* Different wind paths */
+.wind-layer span:nth-child(1) {
+  top: 20%;
+  animation-duration: 12s;
+}
+.wind-layer span:nth-child(2) {
+  top: 35%;
+  animation-duration: 18s;
+}
+.wind-layer span:nth-child(3) {
+  top: 50%;
+  animation-duration: 15s;
+}
+.wind-layer span:nth-child(4) {
+  top: 65%;
+  animation-duration: 22s;
+}
+.wind-layer span:nth-child(5) {
+  top: 80%;
+  animation-duration: 17s;
+}
+
+@keyframes windMove {
+  from {
+    transform: translateX(-400px);
+  }
+  to {
+    transform: translateX(120vw);
+  }
+}
+
+/* 🔥 Cinders / Embers Background */
+.cinders {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.cinder {
+  position: absolute;
+  bottom: -10px;
+  width: 4px;
+  height: 4px;
+  background: radial-gradient(
+    circle,
+    #ffdd99,
+    #ff6a00,
+    rgba(255, 60, 0, 0.6),
+    transparent
+  );
+  border-radius: 50%;
+  opacity: 0.8;
+  filter: blur(0.3px);
+  animation: emberRise linear forwards;
+}
+
+/* Realistic ember movement */
+@keyframes emberRise {
+  0% {
+    transform: translateY(0) translateX(0) scale(0.8);
+    opacity: 0.9;
+  }
+  50% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-120vh) translateX(40px) scale(0.2);
+    opacity: 0;
+  }
+}
+
+
+/* 🌫️ Mist Overlay */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(255,255,255,0.03),
+    transparent 70%
+  );
+  animation: mistDrift 20s ease-in-out infinite alternate;
+  pointer-events: none;
+  z-index: -1;
+}
+
+@keyframes mistDrift {
+  from {
+    transform: translateX(-30px);
+  }
+  to {
+    transform: translateX(30px);
+  }
+}
+
+
+#ring-cursor {
+  position: fixed;
+  width: 10px;
+  height: 10px;
+  border: 2px solid #d4af37;
+  border-radius: 50%;
+  pointer-events: none;
+  box-shadow: 0 0 15px #d4af37;
+  z-index: 9999;
+}
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  padding: 20px 40px;
+  background: rgba(15,14,11,0.9);
+  position: sticky;
+  top: 0;
+}
+
+nav ul {
+  display: flex;
+  list-style: none;
+  gap: 25px;
+}
+
+nav a {
+  color: #e6d8a8;
+  text-decoration: none;
+}
+
+nav a:hover {
+  color: #d4af37;
+}
+
+/* 🔗 Hero Social Links (Glow Upgrade) */
+.hero-links {
+  margin-top: 32px;               /* thoda neeche */
+  display: flex;
+  gap: 34px;                      /* 👈 zyada spacing */
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+/* Individual link */
+.hero-links a {
+  color: #d4af37;                 /* same golden tone */
+  text-decoration: none;
+  font-size: 1.05rem;             /* thoda bada */
+  letter-spacing: 1.5px;
+  padding: 10px 18px;
+  border-radius: 24px;
+  border: 1px solid rgba(212,175,55,0.5);
+  background: rgba(0,0,0,0.45);
+  box-shadow:
+    0 0 14px rgba(212,175,55,0.35),
+    inset 0 0 8px rgba(255,180,80,0.15);
+  transition: all 0.35s ease;
+}
+
+/* ✨ Hover – hero level glow */
+.hero-links a:hover {
+  color: #ffd27d;
+  box-shadow:
+    0 0 30px rgba(255,180,80,0.8),
+    0 0 60px rgba(255,120,0,0.4);
+  transform: translateY(-3px) scale(1.05);
+}
+
+/* 🔥 Slight pulse like title */
+@keyframes heroLinkPulse {
+  0%, 100% { box-shadow: 0 0 14px rgba(212,175,55,0.35); }
+  50% { box-shadow: 0 0 26px rgba(255,180,80,0.75); }
+}
+
+.hero-links a {
+  animation: heroLinkPulse 3.5s infinite ease-in-out;
+}
+
+
+.hero {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.hero h1 {
+  font-size: 3.8rem;
+  text-shadow: 0 0 20px #d4af37;
+}
+
+.section {
+  padding: 90px 10%;
+  text-align: center;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 30px;
+}
+
+.card {
+  padding: 30px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid #d4af37;
+  border-radius: 14px;
+  transition: 0.4s;
+}
+
+.card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 0 30px #d4af37;
+}
+
+form {
+  max-width: 500px;
+  margin: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+input, textarea {
+  padding: 12px;
+  background: #0f0e0b;
+  border: 1px solid #d4af37;
+  color: #e6d8a8;
+}
+
+button {
+  padding: 12px;
+  background: #d4af37;
+  border: none;
+  cursor: pointer;
+}
+
+footer {
+  padding: 25px;
+  background: #0f0e0b;
+  text-align: center;
+}
+/* 🐉 Dragon */
+.dragon-container {
+  position: fixed;
+  left: -40px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 1;
+  pointer-events: none;
+}
+
+#dragon {
+  width: 320px;
+  filter: drop-shadow(0 0 30px rgba(255, 100, 0, 0.4));
+  transform-origin: 65% 50%; /* head/neck pivot */
+  transition: transform 0.08s linear;
+}
+/* 🐉 Dragon Canvas */
+#dragonCanvas {
+  position: fixed;
+  left: -60px;          /* 👈 aur left shift */
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  z-index: 1;  
+  opacity: 0.55;        /* 👈 halka transparent */
+  filter: 
+    drop-shadow(0 0 25px rgba(255,120,0,0.25))
+    blur(0.2px); 
+ position: fixed;
+  top: 50%;
+  right: 8%;
+  transform: translateY(-50%);
+  z-index: 5;
+  pointer-events: none;
+
+  /* 🔥 NEW UPDATE */
+  opacity: 0.55;
+  transition: opacity 0.4s ease;
+}
+
+#cinematic-intro {
+  position: fixed;
+  inset: 0;
+  background: black;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  color: #d4af37;
+  font-family: 'Cinzel', serif;
+  z-index: 99999;
+  animation: introFade 4s forwards;
+}
+
+#cinematic-intro h1 {
+  font-size: 3.5rem;
+  letter-spacing: 4px;
+}
+
+#cinematic-intro p {
+  margin-top: 15px;
+  opacity: 0.8;
+}
+
+@keyframes introFade {
+  0% { opacity: 1; }
+  70% { opacity: 1; }
+  100% { opacity: 0; visibility: hidden; }
+}
+/* Idle cinematic calm */
+body.idle-world #dragonCanvas {
+  opacity: 0.3;
+  filter: blur(0.5px);
+}
+
+body.idle-world .cinder {
+  animation-duration: 14s !important;
+}
+/* 🌍 Background layers */
+.bg-layer {
+  position: fixed;
+  inset: 0;
+  background-size: cover;
+  background-position: center;
+  will-change: transform;
+  transition: transform 0.15s ease-out;
+}
+
+.bg-back {
+  z-index: -3;
+  filter: brightness(0.5);
+}
+
+.bg-mid {
+  z-index: -2;
+  filter: brightness(0.7);
+}
+
+.bg-front {
+  z-index: -1;
+}
+body.calm {
+  --glow: rgba(255,200,150,0.15);
+}
+
+body.heat {
+  --glow: rgba(255,120,0,0.35);
+}
+
+body.dark {
+  --glow: rgba(0,0,0,0.6);
+}
+
+section {
+  box-shadow: 0 0 120px var(--glow);
+  transition: box-shadow 0.6s ease;
+}
+/* 🎥 Cinematic Intro Screen */
+/* 🔒 Hide portfolio initially */
+#main-content {
+  opacity: 1;
+  visibility: visible;
+  
+}
+
+
+
+
+
